@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-hola
+  labels:
+    app.kubernetes.io/name: ms-hola
+    app.kubernetes.io/part-of: proyecto-final
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ms-hola
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ms-hola
+        app.kubernetes.io/part-of: proyecto-final
+    spec:
+      containers:
+        - name: ms-hola
+          image: docker.io/sammael140/ms-hola:initial
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: CHAO_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: ms-hola
+                  key: CHAO_URL
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
